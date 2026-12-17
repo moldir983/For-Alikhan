@@ -72,12 +72,15 @@ function handleNoClick() {
     const noButton = document.querySelector('.no-button');
     const yesButton = document.querySelector('.yes-button');
     noButton.textContent = messages[messageIndex];
-    messageIndex = (messageIndex + 1) % messages.length;
-    const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
-    yesButton.style.fontSize = `${currentSize * 1.5}px`;
-    if (parseFloat(getComputedStyle(yesButton).fontSize) >= 70) {
-    noButton.style.display = "none";
-}
+    messageIndex++;
+    const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+    );
+    yesButton.style.fontSize =
+        `${Math.min(currentSize * 1.5, 70)}px`;
+    if (messageIndex >= 3) {
+        noButton.remove();
+    }
 }
 
 function handleYesClick() {
