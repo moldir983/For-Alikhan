@@ -75,6 +75,9 @@ function handleNoClick() {
     messageIndex = (messageIndex + 1) % messages.length;
     const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
     yesButton.style.fontSize = `${currentSize * 1.5}px`;
+    if (parseFloat(getComputedStyle(yesButton).fontSize) >= 70) {
+    noButton.style.display = "none";
+}
 }
 
 function handleYesClick() {
